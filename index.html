@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+
+    <title>Noche de Navidad</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <audio
+        id="musica"
+        src="audio/WhatsApp Audio 2026-12-24 at 10.46.34 PM.mpeg"
+        preload="auto"
+        autoplay
+        loop
+        playsinline
+    ></audio>
+
+    <script>
+        (() => {
+
+            const pista = document.getElementById("musica");
+
+            pista.volume = 0.6;
+
+            const gestos = [
+                "pointerdown",
+                "touchend",
+                "click",
+                "keydown"
+            ];
+
+            function iniciarMusica() {
+
+                if (pista.paused) {
+
+                    pista.play().catch(() => {
+                    });
+
+                }
+
+            }
+
+            function retirarEventos() {
+
+                for (const gesto of gestos) {
+
+                    document.removeEventListener(
+                        gesto,
+                        iniciarMusica,
+                        true
+                    );
+
+                }
+
+            }
+
+            pista.addEventListener(
+                "playing",
+                retirarEventos,
+                { once: true }
+            );
+
+            for (const gesto of gestos) {
+
+                document.addEventListener(
+                    gesto,
+                    iniciarMusica,
+                    {
+                        capture: true,
+                        passive: true
+                    }
+                );
+
+            }
+
+            iniciarMusica();
+
+        })();
+    </script>
+
+    <main>
+
+        <canvas id="view"></canvas>
+
+        <canvas id="sky" aria-hidden="true"></canvas>
+
+        <div id="intro" aria-live="polite">
+
+            <h1></h1>
+
+        </div>
+
+        <button id="repeat" class="pill" hidden>
+            ↻ Repetir viaje
+        </button>
+
+        <button id="skip" class="pill">
+            Gey si me tocas
+        </button>
+
+        <section
+            id="boxes"
+            aria-label="Regalos de Navidad"
+            hidden
+        >
+
+            <button
+                class="hit"
+                aria-label="Abrir regalo 1"
+            ></button>
+
+            <button
+                class="hit"
+                aria-label="Abrir regalo 2"
+            ></button>
+
+            <button
+                class="hit"
+                aria-label="Abrir regalo 3"
+            ></button>
+
+        </section>
+
+        <div id="hint" hidden>
+            Toca un regalo
+        </div>
+
+        <dialog id="paper">
+
+            <div id="letter">
+
+                <h2>Esta noche, para ti</h2>
+
+                <p>
+                    Esta Navidad quiero dedicar unas palabras a los amigos que conocí, a quienes hoy forman parte de mi vida y a quienes aún me falta conocer. Gracias por cada sonrisa, cada experiencia y cada momento que, sin saberlo, se convirtió en un recuerdo que guardaré con mucho cariño.
+                </p>
+
+                <p>
+                    Quiero pedirles disculpas si alguna vez no fui lo suficientemente agradecido o expresivo. A veces me cuesta demostrar lo que siento y encontrar las palabras adecuadas, pero quiero que sepan que, desde lo más profundo de mi corazón, agradezco que estén a mi lado. Quizás nunca se los diga lo suficiente, pero su presencia en mi vida significa mucho para mí.
+                </p>
+
+                <p>
+                    Deseo que esta Navidad les regale tranquilidad, amor y mucha felicidad. Que la vida les devuelva todo lo bonito que han sembrado en los demás y que, aunque nuestros caminos algún día se separen, siempre recuerden que hay alguien que desea verlos triunfar y ser felices.
+                </p>
+
+                <p>
+                    ¡Feliz Navidad a quienes fueron, son y serán parte de mi historia! ❤️🎄
+                </p>
+
+                <em>Con cariño, El Casacas.</em>
+
+            </div>
+
+            <div id="photo">
+
+                <h2>PROYECCION DEL DIA</h2>
+
+                <p>
+                    ¿De qué sirve decir que ya la superaste, si todavía te duele cuando alguien pronuncia su nombre?
+                </p>
+
+<img
+    id="postcard"
+    src="imagen/image.avif"
+    alt="Proyección del día"
+>
+
+            </div>
+
+            <button id="close">
+                Volver al árbol
+            </button>
+
+        </dialog>
+
+        <button id="back" class="pill" hidden>
+            Volver al árbol
+        </button>
+
+        <div id="error" hidden>
+
+            Para ver el parque en 3D, abre esta página
+            en un navegador compatible con WebGL 2
+            y aceleración gráfica.
+
+        </div>
+
+    </main>
+
+
+    <script src="motor.js"></script>
+
+    <script src="main.js"></script>
+
+</body>
+
+</html>
